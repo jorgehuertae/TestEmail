@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
 using System.Net;
 using System.Net.Mail;
+using System.Security;
 using TestEmail.Models;
 
 namespace TestEmail.Services
@@ -23,8 +24,19 @@ namespace TestEmail.Services
                 Credentials = new NetworkCredential(_smtp.Username, _smtp.Password),
                 EnableSsl = _smtp.UseSSL
             };
+            try
+            {
+                await client.SendMailAsync(message);
+            }
+            catch (SecurityException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
 
-            await client.SendMailAsync(message);
         }
     }
 }
